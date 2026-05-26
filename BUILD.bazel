@@ -1,0 +1,12 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "repro",
+    srcs = ["main.cc"],
+)
+
+genrule(
+    name = "no_toolchain",
+    outs = ["no_toolchain.txt"],
+    cmd = "echo hello > $@",
+)
